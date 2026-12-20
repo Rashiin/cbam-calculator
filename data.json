@@ -1,0 +1,563 @@
+{
+ "asOf": "2026-12-20",
+ "defaultYear": "2026",
+ "years": {
+  "2026": {
+   "cbamFactor": 0.975,
+   "cscf": 1.0,
+   "markup": {
+    "cement": 0.1,
+    "iron_steel": 0.1,
+    "aluminium": 0.1,
+    "fertilisers": 0.01
+   }
+  },
+  "2027": {
+   "cbamFactor": 0.95,
+   "cscf": 1.0,
+   "markup": {
+    "cement": 0.2,
+    "iron_steel": 0.2,
+    "aluminium": 0.2,
+    "fertilisers": 0.01
+   }
+  },
+  "2028": {
+   "cbamFactor": 0.9,
+   "cscf": 1.0,
+   "markup": {
+    "cement": 0.3,
+    "iron_steel": 0.3,
+    "aluminium": 0.3,
+    "fertilisers": 0.01
+   }
+  }
+ },
+ "prices2026": [
+  {
+   "q": "Q1",
+   "value": 75.36,
+   "published": "2026-04-07"
+  },
+  {
+   "q": "Q2",
+   "value": 75.28,
+   "published": "2026-07-06"
+  },
+  {
+   "q": "Q3",
+   "value": 82.32,
+   "published": "2026-10-05"
+  },
+  {
+   "q": "Q4",
+   "value": null,
+   "published": null
+  }
+ ],
+ "latestPrice": {
+  "q": "Q3",
+  "value": 82.32,
+  "published": "2026-10-05"
+ },
+ "originCarbonPrice": 0,
+ "products": [
+  {
+   "id": "cement_clinker_grey",
+   "cn": "2523 10 00",
+   "sector": "cement",
+   "name": {
+    "tr": "Gri çimento klinkeri",
+    "en": "Cement clinker, grey (other clinker incl. grey)"
+   },
+   "defaultTotal": 1.41,
+   "defaultRoute": "A",
+   "defaultFromOtherCountries": true,
+   "countsIndirect": true,
+   "benchmarkDefault": 0.666,
+   "routes": [
+    {
+     "id": "A",
+     "benchmark": 0.666,
+     "name": {
+      "tr": "Gri klinker",
+      "en": "Grey clinker"
+     }
+    },
+    {
+     "id": "B",
+     "benchmark": 0.859,
+     "name": {
+      "tr": "Beyaz klinker",
+      "en": "White clinker"
+     }
+    }
+   ],
+   "example": null,
+   "verified": true
+  },
+  {
+   "id": "cement_portland_grey",
+   "cn": "2523 29 00",
+   "sector": "cement",
+   "name": {
+    "tr": "Gri Portland çimentosu",
+    "en": "Grey Portland cement"
+   },
+   "defaultTotal": 1.44,
+   "defaultRoute": "any",
+   "defaultFromOtherCountries": true,
+   "countsIndirect": true,
+   "benchmarkDefault": 0.666,
+   "routes": [
+    {
+     "id": "any",
+     "benchmark": 0.666,
+     "name": {
+      "tr": "Tek yol",
+      "en": "Single route"
+     }
+    }
+   ],
+   "example": null,
+   "verified": true
+  },
+  {
+   "id": "steel_hot_rolled_flat",
+   "cn": "7208",
+   "sector": "iron_steel",
+   "name": {
+    "tr": "Sıcak haddelenmiş yassı çelik (genişlik >= 600 mm)",
+    "en": "Flat-rolled iron/non-alloy steel, width >= 600 mm, hot-rolled, not clad/plated/coated"
+   },
+   "defaultTotal": 2.428,
+   "defaultRoute": "C",
+   "defaultFromOtherCountries": false,
+   "countsIndirect": false,
+   "benchmarkDefault": 1.37,
+   "routes": [
+    {
+     "id": "C",
+     "benchmark": 1.37,
+     "name": {
+      "tr": "Yüksek fırın (BF/BOF)",
+      "en": "Blast furnace (BF/BOF)"
+     }
+    },
+    {
+     "id": "D",
+     "benchmark": 0.481,
+     "name": {
+      "tr": "Doğrudan indirgeme + ark ocağı (DRI/EAF)",
+      "en": "Direct reduction + arc furnace (DRI/EAF)"
+     }
+    },
+    {
+     "id": "E",
+     "benchmark": 0.072,
+     "name": {
+      "tr": "Hurda + elektrik ark ocağı (EAF)",
+      "en": "Scrap + electric arc furnace (EAF)"
+     }
+    }
+   ],
+   "example": {
+    "route": "E",
+    "direct": 0.45
+   },
+   "verified": true
+  },
+  {
+   "id": "steel_coated_flat",
+   "cn": "7210",
+   "sector": "iron_steel",
+   "name": {
+    "tr": "Kaplamalı yassı çelik (genişlik >= 600 mm)",
+    "en": "Flat-rolled iron/non-alloy steel, width >= 600 mm, clad, plated or coated"
+   },
+   "defaultTotal": 2.51,
+   "defaultRoute": "C",
+   "defaultFromOtherCountries": false,
+   "countsIndirect": false,
+   "benchmarkDefault": 1.491,
+   "routes": [
+    {
+     "id": "C",
+     "benchmark": 1.491,
+     "name": {
+      "tr": "Yüksek fırın (BF/BOF)",
+      "en": "Blast furnace (BF/BOF)"
+     }
+    },
+    {
+     "id": "D",
+     "benchmark": 0.567,
+     "name": {
+      "tr": "Doğrudan indirgeme + ark ocağı (DRI/EAF)",
+      "en": "Direct reduction + arc furnace (DRI/EAF)"
+     }
+    },
+    {
+     "id": "E",
+     "benchmark": 0.141,
+     "name": {
+      "tr": "Hurda + elektrik ark ocağı (EAF)",
+      "en": "Scrap + electric arc furnace (EAF)"
+     }
+    }
+   ],
+   "example": {
+    "route": "E",
+    "direct": 0.45
+   },
+   "verified": true
+  },
+  {
+   "id": "steel_wire_rod",
+   "cn": "7213",
+   "sector": "iron_steel",
+   "name": {
+    "tr": "Filmaşin (düzensiz sargılı sıcak haddelenmiş çubuk)",
+    "en": "Bars and rods, hot-rolled, in irregularly wound coils (wire rod)"
+   },
+   "defaultTotal": 2.31,
+   "defaultRoute": "C",
+   "defaultFromOtherCountries": false,
+   "countsIndirect": false,
+   "benchmarkDefault": 1.364,
+   "routes": [
+    {
+     "id": "C",
+     "benchmark": 1.364,
+     "name": {
+      "tr": "Yüksek fırın (BF/BOF)",
+      "en": "Blast furnace (BF/BOF)"
+     }
+    },
+    {
+     "id": "D",
+     "benchmark": 0.475,
+     "name": {
+      "tr": "Doğrudan indirgeme + ark ocağı (DRI/EAF)",
+      "en": "Direct reduction + arc furnace (DRI/EAF)"
+     }
+    },
+    {
+     "id": "E",
+     "benchmark": 0.066,
+     "name": {
+      "tr": "Hurda + elektrik ark ocağı (EAF)",
+      "en": "Scrap + electric arc furnace (EAF)"
+     }
+    }
+   ],
+   "example": {
+    "route": "E",
+    "direct": 0.45
+   },
+   "verified": true
+  },
+  {
+   "id": "steel_rebar",
+   "cn": "7214 20 00",
+   "sector": "iron_steel",
+   "name": {
+    "tr": "Nervürlü inşaat demiri",
+    "en": "Bars and rods with indentations, ribs etc. from rolling (rebar)"
+   },
+   "defaultTotal": 2.31,
+   "defaultRoute": "C",
+   "defaultFromOtherCountries": false,
+   "countsIndirect": false,
+   "benchmarkDefault": 1.364,
+   "routes": [
+    {
+     "id": "C",
+     "benchmark": 1.364,
+     "name": {
+      "tr": "Yüksek fırın (BF/BOF)",
+      "en": "Blast furnace (BF/BOF)"
+     }
+    },
+    {
+     "id": "D",
+     "benchmark": 0.475,
+     "name": {
+      "tr": "Doğrudan indirgeme + ark ocağı (DRI/EAF)",
+      "en": "Direct reduction + arc furnace (DRI/EAF)"
+     }
+    },
+    {
+     "id": "E",
+     "benchmark": 0.066,
+     "name": {
+      "tr": "Hurda + elektrik ark ocağı (EAF)",
+      "en": "Scrap + electric arc furnace (EAF)"
+     }
+    }
+   ],
+   "example": {
+    "route": "E",
+    "direct": 0.45
+   },
+   "verified": true
+  },
+  {
+   "id": "steel_sections",
+   "cn": "7216",
+   "sector": "iron_steel",
+   "name": {
+    "tr": "Çelik profiller (köşebent, U, I, H)",
+    "en": "Angles, shapes and sections of iron or non-alloy steel"
+   },
+   "defaultTotal": 2.31,
+   "defaultRoute": "C",
+   "defaultFromOtherCountries": false,
+   "countsIndirect": false,
+   "benchmarkDefault": 1.364,
+   "routes": [
+    {
+     "id": "C",
+     "benchmark": 1.364,
+     "name": {
+      "tr": "Yüksek fırın (BF/BOF)",
+      "en": "Blast furnace (BF/BOF)"
+     }
+    },
+    {
+     "id": "D",
+     "benchmark": 0.475,
+     "name": {
+      "tr": "Doğrudan indirgeme + ark ocağı (DRI/EAF)",
+      "en": "Direct reduction + arc furnace (DRI/EAF)"
+     }
+    },
+    {
+     "id": "E",
+     "benchmark": 0.066,
+     "name": {
+      "tr": "Hurda + elektrik ark ocağı (EAF)",
+      "en": "Scrap + electric arc furnace (EAF)"
+     }
+    }
+   ],
+   "example": {
+    "route": "E",
+    "direct": 0.45
+   },
+   "verified": true
+  },
+  {
+   "id": "aluminium_unwrought",
+   "cn": "7601",
+   "sector": "aluminium",
+   "name": {
+    "tr": "İşlenmemiş alüminyum",
+    "en": "Unwrought aluminium"
+   },
+   "defaultTotal": 1.7,
+   "defaultRoute": "K",
+   "defaultFromOtherCountries": false,
+   "countsIndirect": false,
+   "benchmarkDefault": 1.423,
+   "routes": [
+    {
+     "id": "K",
+     "benchmark": 1.423,
+     "name": {
+      "tr": "Birincil alüminyum",
+      "en": "Primary aluminium"
+     }
+    },
+    {
+     "id": "L",
+     "benchmark": 0.091,
+     "name": {
+      "tr": "İkincil (geri dönüşüm) alüminyum",
+      "en": "Secondary (recycled) aluminium"
+     }
+    }
+   ],
+   "example": null,
+   "verified": true
+  },
+  {
+   "id": "aluminium_bars_rods",
+   "cn": "7604 10 10 / 10 90 / 21 00",
+   "sector": "aluminium",
+   "name": {
+    "tr": "Alüminyum çubuklar",
+    "en": "Aluminium bars and rods"
+   },
+   "defaultTotal": 3.741,
+   "defaultRoute": "K",
+   "defaultFromOtherCountries": false,
+   "countsIndirect": false,
+   "benchmarkDefault": 1.485,
+   "routes": [
+    {
+     "id": "K",
+     "benchmark": 1.485,
+     "name": {
+      "tr": "Birincil alüminyum",
+      "en": "Primary aluminium"
+     }
+    },
+    {
+     "id": "L",
+     "benchmark": 0.148,
+     "name": {
+      "tr": "İkincil (geri dönüşüm) alüminyum",
+      "en": "Secondary (recycled) aluminium"
+     }
+    }
+   ],
+   "example": null,
+   "verified": true
+  },
+  {
+   "id": "aluminium_profiles",
+   "cn": "7604 29 10 / 29 90",
+   "sector": "aluminium",
+   "name": {
+    "tr": "Alüminyum profiller",
+    "en": "Aluminium profiles"
+   },
+   "defaultTotal": 3.741,
+   "defaultRoute": "K",
+   "defaultFromOtherCountries": false,
+   "countsIndirect": false,
+   "benchmarkDefault": 1.493,
+   "routes": [
+    {
+     "id": "K",
+     "benchmark": 1.493,
+     "name": {
+      "tr": "Birincil alüminyum",
+      "en": "Primary aluminium"
+     }
+    },
+    {
+     "id": "L",
+     "benchmark": 0.152,
+     "name": {
+      "tr": "İkincil (geri dönüşüm) alüminyum",
+      "en": "Secondary (recycled) aluminium"
+     }
+    }
+   ],
+   "example": null,
+   "verified": true
+  },
+  {
+   "id": "urea_solid",
+   "cn": "3102 10 19",
+   "sector": "fertilisers",
+   "name": {
+    "tr": "Üre (>%45 azot)",
+    "en": "Urea, > 45% N on dry product (typical solid/granular urea)"
+   },
+   "defaultTotal": 1.51,
+   "defaultRoute": "any",
+   "defaultFromOtherCountries": false,
+   "countsIndirect": true,
+   "benchmarkDefault": 0.902,
+   "routes": [
+    {
+     "id": "any",
+     "benchmark": 0.902,
+     "name": {
+      "tr": "Tek yol",
+      "en": "Single route"
+     }
+    }
+   ],
+   "example": null,
+   "verified": true
+  },
+  {
+   "id": "ammonium_nitrate",
+   "cn": "3102 30 90",
+   "sector": "fertilisers",
+   "name": {
+    "tr": "Amonyum nitrat",
+    "en": "Ammonium nitrate (excl. aqueous solution)"
+   },
+   "defaultTotal": 2.6,
+   "defaultRoute": "any",
+   "defaultFromOtherCountries": false,
+   "countsIndirect": true,
+   "benchmarkDefault": 0.767,
+   "routes": [
+    {
+     "id": "any",
+     "benchmark": 0.767,
+     "name": {
+      "tr": "Tek yol",
+      "en": "Single route"
+     }
+    }
+   ],
+   "example": null,
+   "verified": true
+  }
+ ],
+ "sources": [
+  {
+   "label": {
+    "tr": "SKDM Tüzüğü (AB) 2023/956, konsolide metin",
+    "en": "CBAM Regulation (EU) 2023/956, consolidated"
+   },
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023R0956-20251020"
+  },
+  {
+   "label": {
+    "tr": "Varsayılan değerler: Uygulama Tüzüğü (AB) 2026/1740 (2025/2621'i düzeltir)",
+    "en": "Default values: Implementing Regulation (EU) 2026/1740 (corrects 2025/2621)"
+   },
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1740"
+  },
+  {
+   "label": {
+    "tr": "Ücretsiz tahsis düzeltmesi ve kıyas değerleri: (AB) 2025/2620",
+    "en": "Free allocation adjustment and benchmarks: (EU) 2025/2620"
+   },
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R2620"
+  },
+  {
+   "label": {
+    "tr": "SKDM faktörü takvimi: Direktif (AB) 2023/959",
+    "en": "CBAM factor schedule: Directive (EU) 2023/959"
+   },
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023L0959"
+  },
+  {
+   "label": {
+    "tr": "Sektörler arası düzeltme faktörü 2026–2030: (AB) 2026/1862",
+    "en": "Cross-sectoral correction factor 2026–2030: (EU) 2026/1862"
+   },
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D1862"
+  },
+  {
+   "label": {
+    "tr": "Avrupa Komisyonu: SKDM sertifika fiyatları",
+    "en": "European Commission: CBAM certificate prices"
+   },
+   "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en"
+  },
+  {
+   "label": {
+    "tr": "Komisyon Rehberi No. 4 (ücretsiz tahsis düzeltmesi)",
+    "en": "Commission Guidance No. 4 (free allocation adjustment)"
+   },
+   "url": "https://taxation-customs.ec.europa.eu/system/files/2026-08/Guidance%20No.%204%20-%20CBAM%20calculation%20of%20the%20free%20allocation%20adjustment%20to%20the%20number%20of%20CBAM%20certificates%20to%20be%20surrendered.pdf"
+  },
+  {
+   "label": {
+    "tr": "Türkiye ETS pilot dönemi (ICAP, ikincil kaynak): 2026 için ödenen karbon fiyatı 0 kabul edildi",
+    "en": "Türkiye ETS pilot (ICAP, secondary): carbon price paid for 2026 taken as 0"
+   },
+   "url": "https://icapcarbonaction.com/en/news/turkiye-issues-implementation-rules-tr-ets-pilot-phase"
+  }
+ ]
+}

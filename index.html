@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKDM / CBAM maliyet hesaplayıcı</title>
+<meta name="description" content="Türkiye'den AB'ye ihracatta SKDM (CBAM) maliyeti: varsayılan değerler ile gerçek emisyon verisi karşılaştırması.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand"><span class="dot"></span><span data-i18n="brand">SKDM hesaplayıcı</span></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">Varsayılan değerler size ne kadara mal oluyor?</h1>
+    <p class="lead" data-i18n="lead">AB'deki alıcınız, sizin ürününüz için SKDM sertifikası satın alacak. Gerçek emisyon veriniz yoksa varsayılan değerler kullanılır ve fatura büyür. Ürününüzü ve miktarınızı girin, farkı görün.</p>
+  </section>
+
+  <section class="grid">
+    <form class="card inputs" id="form" autocomplete="off">
+      <h2 data-i18n="inputs">Bilgileriniz</h2>
+
+      <label class="field">
+        <span data-i18n="product">Ürün</span>
+        <select id="product"></select>
+      </label>
+
+      <label class="field">
+        <span data-i18n="tonnes">AB'ye yıllık ihracat (ton)</span>
+        <input id="tonnes" type="number" min="0" step="1" value="10000" inputmode="numeric">
+      </label>
+
+      <label class="field">
+        <span data-i18n="year">Yıl</span>
+        <select id="year"></select>
+      </label>
+
+      <fieldset class="field actual">
+        <legend data-i18n="actualTitle">Gerçek emisyonunuz (tCO₂e / ton ürün)</legend>
+        <p class="hint" data-i18n="actualHint">Biliyorsanız girin. Bilmiyorsanız sektör ortalamasıyla başlayın; kesin rakam doğrulanmış tesis verisiyle çıkar.</p>
+        <label class="sub"><span data-i18n="route">Üretim yolunuz</span><select id="route"></select></label>
+        <div class="two">
+          <label><span data-i18n="direct">Doğrudan</span><input id="actDirect" type="number" min="0" step="0.001"></label>
+          <label id="indirectWrap"><span data-i18n="indirect">Dolaylı (elektrik)</span><input id="actIndirect" type="number" min="0" step="0.001"></label>
+        </div>
+        <button type="button" class="linkbtn" id="exampleBtn" data-i18n="exampleBtn">Örnek değerle dene</button>
+        <p class="hint" id="exampleNote" hidden></p>
+      </fieldset>
+
+      <label class="field">
+        <span data-i18n="price">SKDM sertifika fiyatı (€/tCO₂e)</span>
+        <input id="price" type="number" min="0" step="0.01">
+        <small class="hint" id="priceNote"></small>
+      </label>
+      <p class="hint" id="defaultNote"></p>
+    </form>
+
+    <section class="card result" aria-live="polite">
+      <h2 data-i18n="result">Sonuç</h2>
+      <div class="bars">
+        <div class="bar-row">
+          <div class="bar-label" data-i18n="withDefault">Varsayılan değerlerle</div>
+          <div class="bar"><div class="fill def" id="barDef"></div></div>
+          <div class="bar-val" id="valDef">–</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label" data-i18n="withActual">Gerçek verinizle</div>
+          <div class="bar"><div class="fill act" id="barAct"></div></div>
+          <div class="bar-val" id="valAct">–</div>
+        </div>
+      </div>
+      <div class="saving">
+        <div class="saving-label" data-i18n="saving">Gerçek veriyle yıllık fark</div>
+        <div class="saving-val" id="valSave">–</div>
+      </div>
+      <details class="how">
+        <summary data-i18n="how">Nasıl hesaplandı?</summary>
+        <div id="breakdown"></div>
+      </details>
+      <p class="warn" id="warn" hidden></p>
+    </section>
+  </section>
+
+  <section class="card note">
+    <h2 data-i18n="nextTitle">Bu farkı gerçeğe dönüştürmek</h2>
+    <p data-i18n="nextBody">Gerçek değerlerin kabul edilmesi için tesis verilerinin (yakıt, elektrik, hammadde, üretim) toplanması, hesaplanması ve akredite bir doğrulayıcı tarafından doğrulanması gerekir. İlk yıllık beyan 30 Eylül 2027'de, 2026 ithalatı için verilecek.</p>
+  </section>
+
+  <footer class="foot">
+    <p data-i18n="disclaimer">Bu araç bilgilendirme amaçlıdır; resmi beyan veya danışmanlık yerine geçmez. Değerler ve kaynaklar aşağıda listelenmiştir.</p>
+    <details class="sources">
+      <summary data-i18n="sources">Kaynaklar ve varsayımlar</summary>
+      <ul id="sourceList"></ul>
+    </details>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
